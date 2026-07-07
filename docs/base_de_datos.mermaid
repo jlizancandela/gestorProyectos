@@ -1,0 +1,43 @@
+erDiagram
+  users {
+    bigint id PK
+    string name
+    string email
+    string password
+    timestamp created_at
+    timestamp updated_at
+  }
+
+  projects {
+    bigint id PK
+    bigint owner_id FK
+    string name
+    text description
+    timestamp created_at
+    timestamp updated_at
+  }
+
+  project_user {
+    bigint project_id FK
+    bigint user_id FK
+    enum role "owner, member"
+  }
+
+  tasks {
+    bigint id PK
+    bigint project_id FK
+    bigint assigned_to FK
+    string title
+    text description
+    enum status "pending, in_progress, done"
+    enum priority "low, medium, high"
+    date due_date
+    timestamp created_at
+    timestamp updated_at
+  }
+
+  users ||--o{ projects : "owner"
+  users ||--o{ project_user : "participa"
+  projects ||--o{ project_user : "tiene"
+  projects ||--o{ tasks : "contiene"
+  users ||--o{ tasks : "asignado"
